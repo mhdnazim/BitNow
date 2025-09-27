@@ -1,0 +1,123 @@
+/* --- Main Section --- */
+.faqSection {
+    max-width: 1322px;
+    width: 100%;
+    padding: clamp(2rem, 5vw, 4rem);
+    text-align: center;
+    color: #ffffff;
+    margin: 0 auto;
+}
+
+@media (max-width: 768px) {
+    .faqSection {
+        padding: 1.5rem 1rem;
+    }
+}
+
+.subtitle {
+    max-width: 600px;
+    margin: 0 auto clamp(2rem, 4vw, 3rem);
+    color: #a8b2d1;
+    line-height: 1.6;
+    font-size: clamp(0.9rem, 2.5vw, 1rem);
+}
+
+/* --- Accordion Container --- */
+.accordionContainer {
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: left;
+    background-color: rgba(41, 182, 246, 0.1);
+    border-radius: 1rem;
+    padding: clamp(0.5rem, 2vw, 1rem);
+    border: 1px solid rgba(41, 182, 246, 0.2);
+}
+
+@media (max-width: 640px) {
+    .accordionContainer {
+        padding: 0.5rem;
+        border-radius: 0.5rem;
+    }
+}
+
+/* --- Individual Accordion Item --- */
+.accordionItem {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.accordionItem:last-child {
+    border-bottom: none;
+}
+
+.questionButton {
+    width: 100%;
+    background: none;
+    border: none;
+    padding: clamp(1rem, 3vw, 1.5rem) clamp(0.5rem, 2vw, 1rem);
+    display: flex;
+    align-items: center;
+    text-align: left;
+    font-size: clamp(1rem, 2.5vw, 1.1rem);
+    color: #ffffff;
+    cursor: pointer;
+    gap: clamp(1rem, 3vw, 1.5rem);
+}
+
+@media (max-width: 640px) {
+    .questionButton {
+        padding: 1rem 0.5rem;
+        gap: 1rem;
+    }
+}
+
+/* --- Answer Section --- */
+.answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-out, padding 0.3s ease-out;
+    padding: 0 clamp(1rem, 4vw, 1rem) 0 clamp(3rem, 8vw, 4rem);
+    color: #a8b2d1;
+    line-height: 1.7;
+    font-size: clamp(0.9rem, 2.5vw, 1rem);
+}
+
+@media (max-width: 640px) {
+    .answer {
+        padding: 0 0.5rem 0 2.5rem;
+    }
+}
+
+.answer.open {
+    max-height: 200px; /* Adjust if your answers are longer */
+    padding-bottom: 1.5rem;
+    transition: max-height 0.4s ease-in, padding 0.4s ease-in;
+}
+
+/* --- Plus/Minus Icon --- */
+.icon {
+    width: 24px;
+    height: 24px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.iconLine {
+    width: 16px;
+    height: 2px;
+    background-color: #ffffff;
+    position: absolute;
+    transition: transform 0.3s ease-out;
+}
+
+/* Creates the vertical line of the plus */
+.iconLine:first-child {
+    transform: rotate(90deg);
+}
+
+/* Hides the vertical line when open (to form a minus) */
+.iconLine.hidden {
+    transform: rotate(0deg) scaleX(0);
+}
